@@ -89,7 +89,7 @@ function renderDex() {
       const tdRanks = document.createElement('td');
       stats.battleRoyal.forEach((rank, i) => { if (i) tdRanks.append(' / '); const select = document.createElement('select'); select.dataset.collectionField = `rank${i}`; select.dataset.id = id; select.setAttribute('aria-label', `${item.name} Battle Royal ${['Normal','Hard','Easy'][i]} medal`); for (const [v,l] of [[0,'None'],[1,'Bronze'],[2,'Silver'],[3,'Gold']]) option(select,v,l); select.value = rank; tdRanks.append(select); }); tr.append(tdRanks);
     } else { cell('—'); cell('—'); cell('—'); }
-    const formsCell = document.createElement('td');
+    const collectedFormsCell = document.createElement('td');
     if (stats) {
       const details = document.createElement('details'), summary = document.createElement('summary'); summary.textContent = 'Edit forms'; details.append(summary);
       for (const [maskName, mask] of [['normal',stats.normalForms],['rare',stats.rareForms]]) {
@@ -102,9 +102,9 @@ function renderDex() {
         }
         details.append(group);
       }
-      formsCell.append(details);
-    } else formsCell.textContent = '—';
-    tr.append(formsCell);
+      collectedFormsCell.append(details);
+    } else collectedFormsCell.textContent = '—';
+    tr.append(collectedFormsCell);
     rows.append(tr);
   }
 }
